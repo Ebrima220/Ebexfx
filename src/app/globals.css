@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --white: #ffffff;
+  --black: #141413;
+  --gold: #c6a35a;
+  --green: #1f6b45;
+  --ash: #e4e4e0;
+  --ash-dark: #d6d6d1;
+  --ash-light: #f7f7f5;
+}
+
+@theme inline {
+  --color-white: var(--white);
+  --color-black: var(--black);
+  --color-gold: var(--gold);
+  --color-green: var(--green);
+  --color-ash: var(--ash);
+  --color-ash-dark: var(--ash-dark);
+  --color-ash-light: var(--ash-light);
+  --font-sans: var(--font-outfit);
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-sans), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+.about-frame {
+  opacity: 0;
+  animation: about-shuffle 80s ease-in-out infinite;
+}
+
+@keyframes about-shuffle {
+  0%,
+  22% {
+    opacity: 1;
+  }
+
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-frame {
+    animation: none;
+    opacity: 0;
+  }
+
+  .about-frame.is-first {
+    opacity: 1;
+  }
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--black) 20%, transparent);
+  background: transparent;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  color: inherit;
+}
